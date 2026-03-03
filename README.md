@@ -1,115 +1,199 @@
-# Mewo 🚀
+# Mewotalk - RASA Chatbot Project
 
-A ChatBot building backend APIs with **FastAPI** using **Domain‑Driven Design (DDD)** principles.  
-This template gives you a clean and scalable project structure to begin your next Python backend service without reinventing the wheel.
+## 📌 Project Overview
 
----
+Mewotalk is a chatbot project built using **RASA 3.6.21** and managed
+with **Poetry**.
 
-## 🌟 Features
+This project uses: - Python **3.10.9** - Poetry for dependency
+management - Virtual environment (venv) managed by Poetry
 
-- 🧠 **Domain-Driven Design (DDD)** architecture  
-  Clean separation of Domain, Application, and Infrastructure layers with clear responsibilities.
-- ⚡ Built with **FastAPI** — high performance, async‑ready web framework.
-- 🐍 Pythonic code using **Pydantic** for validation and schemas.
-- 🐋 Includes **Dockerfile** + local dev script (`dev.sh`).
-- 📦 Modular structure — easy to grow for larger applications.
-- 🛠 Ready for integration with databases, caching, messaging, testing, etc.
+------------------------------------------------------------------------
 
----
+## 🐍 Python Version Requirement
 
-## 📁 Project Structure
+This project requires:
 
-```
-fastapi-ddd-starter-template/
-├── src/
-│   ├── domain/            # Entities, value objects, domain logic
-│   ├── application/       # Use cases, services, business rules
-│   ├── infrastructure/    # DB, external services, adapters
-│   ├── presentation/      # FastAPI routes, HTTP interfaces
-│   └── config/            # Settings and environment config
-├── Dockerfile
-├── Dockerfile.local
-├── dev.sh                 # Dev setup script
-├── requirements.txt
-├── README.md
-└── tests/                 # (optional) unit/integration tests
+    Python >=3.9,<3.11
+
+Recommended version:
+
+    Python 3.10.9
+
+Check your Python version:
+
+``` bash
+python --version
 ```
 
-> This layout enforces *one‑way dependency* — inner layers (Domain) don’t depend on outer ones (Infrastructure/Presentation). This is a core DDD & clean architecture principle.
+------------------------------------------------------------------------
 
----
+## 🔧 Install Python 3.10.9 (if not installed)
 
-## 🛠 Getting Started
+Download from: https://www.python.org/downloads/release/python-3109/
 
-### Prerequisites
+Make sure to: - ✅ Check "Add Python to PATH" - ✅ Install for current
+user
 
-- Python 3.9+
-- pip (or Poetry)
-- Docker (optional but recommended)
+------------------------------------------------------------------------
 
----
+## 📦 Install Poetry
 
-### 🧪 Run Locally
+Windows (CMD):
 
-```bash
-git clone https://github.com/nguyenlyminhman/fastapi-ddd-starter-template.git
-cd fastapi-ddd-starter-template
-pip install -r requirements.txt
-sh dev.sh
+``` bash
+curl -sSL https://install.python-poetry.org | py -
 ```
 
-Open:
-```
-http://localhost:8000
-```
+Verify installation:
 
----
-
-## 🧬 Usage
-
-- `domain/` → business entities & rules
-- `application/` → use cases & services
-- `infrastructure/` → DB, external services
-- `presentation/` → FastAPI routes
-
----
-
-## 📦 Environment Variables
-
-Example `.env`:
-
-```
-APP_ENV=development
-DATABASE_URL=postgresql://user:pass@localhost/db
+``` bash
+poetry --version
 ```
 
----
+------------------------------------------------------------------------
 
-## 🧪 Testing
+## 🚀 Project Setup
 
-```bash
-pytest --maxfail=1 --disable-warnings --cov=src
+### 1️⃣ Clone Project
+
+``` bash
+git clone <repository-url>
+cd mewotalk
 ```
 
----
+------------------------------------------------------------------------
 
-## 🧩 Contributing
+### 2️⃣ Set Correct Python Version
 
-PRs and issues are welcome ❤️
+Make sure Poetry uses Python 3.10.9:
 
----
+``` bash
+poetry env use 3.10
+```
 
-## 📝 License
+Verify:
 
-MIT License
+``` bash
+poetry env info
+```
 
----
+You should see:
 
-## 📌 Notes
+    Python: 3.10.9
 
-This is a starter template. Add:
-- Auth
-- DB migrations
-- Background jobs
-- CI/CD
-as needed.
+------------------------------------------------------------------------
+
+### 3️⃣ Install Dependencies
+
+``` bash
+poetry install
+```
+
+------------------------------------------------------------------------
+
+## 🧪 Virtual Environment
+
+Poetry automatically creates a virtual environment.
+
+To activate shell:
+
+``` bash
+poetry shell
+```
+
+To run commands without activating shell:
+
+``` bash
+poetry run <command>
+```
+
+Example:
+
+``` bash
+poetry run rasa run
+```
+
+------------------------------------------------------------------------
+
+## 🤖 Initialize RASA (First Time Only)
+
+``` bash
+poetry run rasa init
+```
+
+------------------------------------------------------------------------
+
+## ▶ Run RASA Server
+
+``` bash
+poetry run rasa run
+```
+
+To enable API:
+
+``` bash
+poetry run rasa run --enable-api
+```
+
+------------------------------------------------------------------------
+
+## 🛠 Project Structure
+
+    mewotalk/
+    ├── pyproject.toml
+    ├── poetry.lock
+    ├── actions/
+    ├── data/
+    ├── models/
+    ├── domain.yml
+    ├── config.yml
+    └── credentials.yml
+
+------------------------------------------------------------------------
+
+## 🧹 Reset Environment (If Needed)
+
+Remove virtual environment:
+
+``` bash
+poetry env list
+poetry env remove <env-name>
+```
+
+Reinstall:
+
+``` bash
+poetry install
+```
+
+------------------------------------------------------------------------
+
+## ⚠ Important Notes
+
+-   Do NOT use Python 3.11+ (RASA 3.x is not compatible)
+-   Do NOT manually add SQLAlchemy or FastAPI
+-   Always use Poetry to manage dependencies
+
+------------------------------------------------------------------------
+
+## ✅ Recommended Workflow
+
+``` bash
+poetry install
+poetry shell
+rasa run
+```
+
+------------------------------------------------------------------------
+
+## 👨‍💻 Development Best Practices
+
+-   Keep Python version locked to 3.10.9
+-   Use `poetry add <package>` to install dependencies
+-   Commit both `pyproject.toml` and `poetry.lock`
+-   Avoid mixing global pip installs with Poetry
+
+------------------------------------------------------------------------
+
+Happy Coding 🚀
